@@ -420,3 +420,181 @@ const profile = {contact:{id:1,name:"name1"}};
 console.log(profile.contact);
 console.log(profile.contact?.name);
 console.log(profile.address?.name);
+
+//logical op
+
+let variable = 0;
+variable??=10;
+variable||="name";
+console.log(variable);
+
+
+const str = "Satyam Bhosale";
+console.log(str.trim().toUpperCase());
+const date = new Date();
+console.log(date.getFullYear());
+console.log(date.getMonth());
+
+
+const scores = [10,22,55,78,68,88];
+
+console.log(scores.filter(score => score>50));
+console.log(scores.map(score=>score+5));
+console.log(scores.reduce((sum,score)=>sum+score,0));
+
+const stre =
+{firstName : undefined, lastName : "sharma"};
+console.log(stre.firstName + stre.lastName);
+const {firstName = "ajit", lastName} = stre;
+
+console.log(`${firstName??"satyam"}${lastName}`);
+
+const  btn = document.getElementById("greet");
+console.log(btn.innerHTML);
+
+console.log(btn.textContent);
+
+
+//fetch get
+
+async function getTodo(){
+  try{
+  const response = await fetch("https://jsonplaceholder.typicode.com/todos",
+    {
+      method: "GET",
+      headers: {
+        Accept:"application/json"
+      }
+    }
+  );
+  if(!response.ok){
+    throw new Error(`HTTP Error ${response.status}`);
+  }
+  const data = await response.json();
+  console.log(data);
+}catch(error){
+  console.log(error.message);
+}
+}
+
+getTodo();
+
+
+async function createTodo(){
+  try{
+    const response = await fetch("https://jsonplaceholder.typicode.com/todos",
+      {
+        method:"POST",
+        headers:{
+          "Content-type":"application/json",
+          Accept:"application/json"
+        },
+        body:JSON.stringify({
+          title: "tiral",
+          completed: false,
+          userId: 1
+        })
+      }
+    );
+    if(!response.ok){
+      throw new Error(`HTTP Error${response.status}`);
+    }
+    const result = await response.json();
+
+    console.log(result);
+  }catch(error){
+    console.log(error.message);
+  }
+}
+
+createTodo();
+async function putTodo(){
+  try{
+    const response = await fetch("https://jsonplaceholder.typicode.com/todos/1",
+      {
+        method:"PUT",
+        headers:{
+          "Content-type":"application/json",
+          Accept:"application/json"
+        },
+        body:JSON.stringify({
+          title: "idk",
+          completed: true,
+          userId: 1,
+          id:1
+        })
+      }
+    );
+    if(!response.ok){
+      throw new Error(`HTTP Error${response.status}`);
+    }
+    const result = await response.json();
+
+    console.log(result);
+  }catch(error){
+    console.log(error.message);
+  }
+}
+
+putTodo();
+async function patchTodo(){
+  try{
+    const response = await fetch("https://jsonplaceholder.typicode.com/todos/1",
+      {
+        method:"PATCH",
+        headers:{
+          "Content-type":"application/json",
+          Accept:"application/json"
+        },
+        body:JSON.stringify({
+          title: "gg bhai",
+          completed: true,
+          userId: 1
+        })
+      }
+    );
+    if(!response.ok){
+      throw new Error(`HTTP Error${response.status}`);
+    }
+    const result = await response.json();
+
+    console.log(result);
+  }catch(error){
+    console.log(error.message);
+  }
+}
+
+patchTodo();
+
+async function ayythamba(){
+  const controller = new AbortController();
+
+  const timeoutId = setTimeout(()=>{
+    controller.abort();
+  },10);
+  try{
+  const response = await fetch("https://jsonplaceholder.typicode.com/todos",
+    {
+      signal: controller.signal
+    }
+  );
+
+  if(!response.ok){
+    throw new Error(`HTTP Error : ${response.status}`);
+  }
+
+  const data = await response.json();
+
+  console.log(data);
+  }catch(error){
+    if(error.name === "AbortError"){
+      console.log("Request cancelled");
+    } else
+      console.log(error.message);
+  } finally{
+    clearTimeout(timeoutId);
+  }
+}
+
+ayythamba();
+
