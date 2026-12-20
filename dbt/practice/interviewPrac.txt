@@ -1,0 +1,72 @@
+ddl
+create table departments(
+    dept_id int primary key,
+    dept_name varchar(50) not null unique
+);
+dml
+insert into departments (dept_id, dept_name) values (10,"Engineering"),(20,"Research"),(30,"HR");
+ddl
+alter table departments add column rating int check (rating >= 1);
+ddl
+CREATE TABLE employees (
+    emp_id     INT PRIMARY KEY AUTO_INCREMENT,
+    emp_name   VARCHAR(60) NOT NULL,
+    email      VARCHAR(120) UNIQUE,
+    salary     DECIMAL(10, 2) NOT NULL DEFAULT 30000.00,
+    dept_id    INT NULL,
+    manager_id INT NULL,
+    hire_date  DATE DEFAULT (CURRENT_DATE),
+    CONSTRAINT chk_emp_salary CHECK (salary >= 0),
+    CONSTRAINT fk_emp_dept FOREIGN KEY (dept_id)
+        REFERENCES departments(dept_id)
+        ON DELETE SET NULL ON UPDATE CASCADE,
+    CONSTRAINT fk_emp_mgr FOREIGN KEY (manager_id)
+        REFERENCES employees(emp_id)
+        ON DELETE SET NULL
+);
+ALTER TABLE employees ADD COLUMN phone VARCHAR(15);
+ALTER TABLE employees MODIFY COLUMN emp_name VARCHAR(100) NOT NULL; -- Keep name, change type
+ALTER TABLE employees RENAME COLUMN phone TO mobile_no;             -- MySQL 8+ clean rename
+ALTER TABLE employees DROP COLUMN mobile_no;
+RENAME TABLE employees TO staff; RENAME TABLE staff TO employees;
+dml
+INSERT INTO employees (emp_name, email, salary, dept_id, manager_id) VALUES
+('Asha',  'asha@corp.com',  95000, 10, NULL),
+('Rohan', 'rohan@corp.com', 75000, 10, 1),
+('Mina',  'mina@corp.com',  75000, 10, 1),
+('Kabir', 'kabir@corp.com', 60000, 20, 1),
+('Neha',  NULL,             50000, NULL, 2);
+dml
+UPDATE employees SET salary = salary * 1.10 WHERE dept_id = 10;
+DELETE FROM employees WHERE emp_name = 'TempUser';
+joins
+inner
+select e.emp_name,d.dept_name
+from employees e
+inner join departments d on e.dept_id=d.dept_id;
+left
+select d.dept_id,d.dept_name,count(e.emp_id) as emp_count
+from departments d
+left join employees e on d.dept_id = e.dept_id
+group by d.dept_id, d.dept_name;
+self
+select e.emp_name as employee, coalesce(m.emp_name, "CEO/TOP") as manager
+from employees e
+left join employees m on e.manager_id = m.emp_id;
+
+cte
+
+with 
+dept_stats as (
+    select dept_id,avg(salary) as avg_sal, count(*) as headcount
+    from employees
+    where dept_id is not null
+    group by dept_id
+),
+company_avg as (
+    select avg(avg_sal) as overall_avg from dept_stats
+)
+select ds.*,d.dept_name
+from dept_stats ds 
+join departments d on ds.dept_id = d.dept_id
+where ds.avg_sal >= (select overall_avg from company_avg);

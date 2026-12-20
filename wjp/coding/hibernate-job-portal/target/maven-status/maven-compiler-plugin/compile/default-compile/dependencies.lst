@@ -1,0 +1,4 @@
+classpath:/Users/madhura/.m2/repository/org/hibernate/orm/hibernate-core/7.4.15.Final/hibernate-core-7.4.15.Final.jar	15354201:1793973927000
+classpath:/Users/madhura/.m2/repository/jakarta/persistence/jakarta.persistence-api/3.2.0/jakarta.persistence-api-3.2.0.jar	195939:1712739547000
+classpath:/Users/madhura/.m2/repository/jakarta/transaction/jakarta.transaction-api/2.0.1/jakarta.transaction-api-2.0.1.jar	28607:1648723059000
+classpath:/Users/madhura/.m2/repository/org/projectlombok/lombok/1.18.48/lombok-1.18.48.jar	2055065:1788295256000

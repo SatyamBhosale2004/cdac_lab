@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Product list</title>
+</head>
+<body>
+	<h2>Product List</h2>
+	<p th:if="${msg != null}" th:text="${msg}"></p>
+	<h3>
+		<a th:href="@{/product/add}">Add a product</a>
+	</h3>
+	<!-- 	<ul th:each="p : ${products}"> -->
+	<!-- 		<li th:text="${p.id}"></li> -->
+	<!-- 		<li th:text="${p.availableQuantity}"></li> -->
+	<!-- 		<li th:text="${p.category}"></li> -->
+	<!-- 		<li th:text="${p.description}"></li> -->
+	<!-- 		<li th:text="${p.name}"></li> -->
+	<!-- 		<li th:text="${p.price}"></li> -->
+	<!-- 	</ul> -->
+
+	<table border="1" cellpadding="6">
+		<thead>
+			<tr>
+				<th>Product Id</th>
+				<th>Available Quantity</th>
+				<th>Category</th>
+				<th>Description</th>
+				<th>Name</th>
+				<th>Price</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr th:each="p:${products}">
+				<td th:text="${p.id}"></td>
+				<td th:text="${p.availableQuantity}"></td>
+				<td th:text="${p.category}"></td>
+				<td th:text="${p.description}"></td>
+				<td th:text="${p.name}"></td>
+				<td th:text="${p.price}"></td>
+				<td><a th:href="@{/product/edit/{id}(id=${p.id})}">Edit</a> | <a
+					th:href="@{/product/delete/{id}(id=${p.id})}"
+					onclick="return confirm('Delete this product?');">Delete</a></td>
+			</tr>
+			<tr th:if="${#lists.isEmpty(products)}">
+				<td colspan="8">No active products found.</td>
+			</tr>
+		</tbody>
+
+	</table>
+</body>
+</html>

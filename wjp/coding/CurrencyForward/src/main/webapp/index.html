@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Currency Converter</title>
+</head>
+<body>
+
+<div class="container">
+    <form class="form" action="getdata" method="get">
+
+	<div class="form-group">
+ 			<label >Enter Amount in Rupees:</label>
+       			 <input type="text" class="form-control"
+			 placeholder="Amount in rupees" name="txtAmount">
+
+	</div>
+
+       
+        <br><br>
+
+		<div class="radio">
+ 			<label class="control-label">
+       			 <input type="radio" name="radCurrency" value="d">Dollar
+			</label>
+		</div>
+
+		<div class="radio">
+ 			<label class="control-label">
+       			 <input type="radio" name="radCurrency" value="p">Pound
+			</label>
+		</div>
+
+
+	<input type="submit" value="CLICK TO CONVERT" name="btnConvert">
+      
+    </form>
+</div>
+</body>
+</html>

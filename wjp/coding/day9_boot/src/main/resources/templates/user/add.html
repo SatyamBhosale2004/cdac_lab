@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>Candidate Sign Up</title></head>
+<body>
+    <h2>Add User</h2>
+    <form th:action="@{/users/add}" th:object="${user}" method="post">
+        <table>
+            <tr>
+                <td><label for="firstName">First Name</label></td>
+                <td><input type="text" id="firstName" th:field="*{firstName}"></td>
+                <td><span th:if="${#fields.hasErrors('firstName')}" th:errors="*{firstName}"></span></td>
+            </tr>
+            <tr>
+                <td><label for="lastName">Last Name</label></td>
+                <td><input type="text" id="lastName" th:field="*{lastName}"></td>
+                <td><span th:if="${#fields.hasErrors('lastName')}" th:errors="*{lastName}"></span></td>
+            </tr>
+            <tr>
+                <td><label for="email">Email</label></td>
+                <td><input type="email" id="email" th:field="*{email}"></td>
+                <td><span th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></span></td>
+            </tr>
+            <tr>
+                <td><label for="password">Password</label></td>
+                <td><input type="password" id="password" th:field="*{password}"></td>
+                <td><span th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></span></td>
+            </tr>
+            
+            <tr>
+                <td colspan="3">
+                    <button type="submit">Save</button>
+                    <a th:href="@{/users/list}">Cancel</a>
+                </td>
+            </tr>
+        </table>
+    </form>
+</body>
+</html>

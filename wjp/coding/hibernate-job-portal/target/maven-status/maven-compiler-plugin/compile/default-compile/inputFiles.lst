@@ -1,0 +1,6 @@
+/Users/madhura/Documents/MumbaiAug2026-WJP/code/hibernate-job-portal/src/main/java/com/jobportal/entities/BaseEntity.java
+/Users/madhura/Documents/MumbaiAug2026-WJP/code/hibernate-job-portal/src/main/java/com/jobportal/entities/Candidate.java
+/Users/madhura/Documents/MumbaiAug2026-WJP/code/hibernate-job-portal/src/main/java/com/jobportal/entities/LoginDetails.java
+/Users/madhura/Documents/MumbaiAug2026-WJP/code/hibernate-job-portal/src/main/java/com/jobportal/entities/UserRole.java
+/Users/madhura/Documents/MumbaiAug2026-WJP/code/hibernate-job-portal/src/main/java/com/jobportal/tester/TestHibernate.java
+/Users/madhura/Documents/MumbaiAug2026-WJP/code/hibernate-job-portal/src/main/java/com/jobportal/utils/HibernateUtils.java

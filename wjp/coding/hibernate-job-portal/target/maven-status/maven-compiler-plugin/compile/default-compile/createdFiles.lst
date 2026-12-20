@@ -1,0 +1,6 @@
+com/jobportal/entities/Candidate.class
+com/jobportal/entities/BaseEntity.class
+com/jobportal/utils/HibernateUtils.class
+com/jobportal/tester/TestHibernate.class
+com/jobportal/entities/LoginDetails.class
+com/jobportal/entities/UserRole.class

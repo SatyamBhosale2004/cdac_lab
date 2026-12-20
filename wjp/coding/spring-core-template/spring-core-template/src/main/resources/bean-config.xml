@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	 xmlns:context="http://www.springframework.org/schema/context" xsi:schemaLocation="
+        http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd
+        http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context.xsd"> <!-- bean definitions here -->
+	<!--bean def-->
+	<!--enalble	 class internal association-->
+	<context:annotation-config/>
+<!--	//for class-->
+<!--context component scan-->
+	<context:component-scan base-package="com.cdac"/>
+
+<!--	Add Spring bean definitions here dependencies -->
+<!--	 eng teacher as singleton anfd eaeger -->
+<!--	<bean id="eng" class="com.cdac.dependency.EnglishTeacher" />-->
+<!--	scien teach singlenton and lazy-->
+<!--	<bean id="subjectTeacher" class="com.cdac.dependency.ScienceTeacher" lazy-init="true" />-->
+<!--	math prototype-->
+<!--	<bean id="math" class="com.cdac.dependency.MathsTeacher" scope="prototype" />-->
+<!--	cricket signleton n eager football single n lazy swim portotupe-->
+<!--	<bean id="cricket" class="com.cdac.dependency.CricketCoach" />-->
+<!--	<bean id="football" class="com.cdac.dependency.FootballCoach"-->
+<!--		lazy-init="true" />-->
+<!--	<bean id="sportsCoach" class="com.cdac.dependency.SwimmingCoach"-->
+<!--		scope="prototype" />-->
+
+<!--	configure dependent bean-->
+<!--	<bean id="public_school" class="com.cdac.dependent.PublicSchool"-->
+<!--		init-method="myInit" destroy-method="myDestroy" factory-method="myFactoryMethod" autowire="byName"/>-->
+<!--		<bean id="public_school" class="com.cdac.dependent.PublicSchool"-->
+<!--		init-method="myInit" destroy-method="myDestroy" autowire="byName"/>-->
+<!--		<bean id="public_school" class="com.cdac.dependent.PublicSchool"-->
+<!--		init-method="myInit" destroy-method="myDestroy" autowire="constructor"/>-->
+<!--		constructor di so nested tags as param const called by sc-->
+<!--		<constructor-arg name="funds" value="12345678" />-->
+<!--		<constructor-arg name="teacher" ref="math" />-->
+		  
+<!--		setter based di-->
+<!--		<property name="sportsCoach" ref="football" />-->
+<!--		Factory based-->
+<!--		<constructor-arg name="coach" ref="football" />-->
+		
+		
+<!--	</bean>-->
+
+
+</beans>
